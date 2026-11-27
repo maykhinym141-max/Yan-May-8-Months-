@@ -1,9 +1,19 @@
 export const ACCEPTED_PASSWORDS = ['babe', 'baby', 'may'] as const;
 
+export const DEFAULT_MEDIA = {
+  COUPLE_PHOTO_SRC: '/assets/aistudio/IMG_20261127_212939_031_7409135d.jpg',
+  SONG_TITLE: 'Sunday Morning',
+  SONG_SRC: '/assets/aistudio/Sunday_Morning_bb0a1c23.mp3',
+} as const;
+
 export const STORAGE_KEYS = {
   COUPLE_PHOTO: 'yan_may_couple_photo_v1',
   YAN_NOTES: 'yan_may_reply_notes_v1',
 } as const;
+
+export function isBlobObjectUrl(url: string | null | undefined): boolean {
+  return Boolean(url && url.startsWith('blob:'));
+}
 
 export interface YanNote {
   id: string;

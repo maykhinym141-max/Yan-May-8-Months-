@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import {
   addYanNote,
   createYanNote,
+  DEFAULT_MEDIA,
   deleteYanNote,
   formatAudioFileName,
   formatNotesForExport,
+  isBlobObjectUrl,
   loadCouplePhoto,
   loadYanNotes,
   LOVE_LETTER_SECTIONS,
@@ -111,4 +113,12 @@ test('love letter preserves key Burmese lines and emojis', () => {
   assert.ok(fullText.includes('"Yellow Tulip Meaning::Happiness / Cheerfulness / Positivity "'));
   assert.ok(fullText.includes('Notedပါ ကိုကို📍'));
   assert.ok(fullText.includes('နွေးထွေးမှုပါ"'));
+});
+
+test('DEFAULT_MEDIA points to built-in couple photo and Sunday Morning audio', () => {
+  assert.equal(DEFAULT_MEDIA.COUPLE_PHOTO_SRC, '/assets/aistudio/IMG_20261127_212939_031_7409135d.jpg');
+  assert.equal(DEFAULT_MEDIA.SONG_TITLE, 'Sunday Morning');
+  assert.equal(DEFAULT_MEDIA.SONG_SRC, '/assets/aistudio/Sunday_Morning_bb0a1c23.mp3');
+  assert.equal(isBlobObjectUrl(DEFAULT_MEDIA.SONG_SRC), false);
+  assert.equal(isBlobObjectUrl('blob:http://localhost:3000/123'), true);
 });
