@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --tulip-canvas: #FFFDF0;
+    --tulip-cream: #FFF8D6;
+    --tulip-gold: #F4C430;
+    --tulip-amber: #EAB308;
+    --tulip-sage: #6B8E23;
+    --tulip-brown: #3E2723;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFDF0;
+    color: #3E2723;
+    font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", "Padauk", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FFFDF0;
+    color: #3E2723;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-burmese {
+  font-family: "Padauk", "Noto Sans Myanmar", "Plus Jakarta Sans", sans-serif;
+  line-height: 2.05;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle textured cream paper feel for stationery without external assets */
+.stationery-paper {
+  background-color: #FFFDF4;
+  background-image:
+    radial-gradient(rgba(234, 179, 8, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(107, 142, 35, 0.04) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 248, 214, 0.52) 0%, rgba(255, 253, 240, 0.94) 18%, rgba(255, 253, 244, 1) 82%, rgba(255, 248, 214, 0.55) 100%);
+  background-size: 28px 28px, 44px 44px, 100% 100%;
+  background-position: 0 0, 14px 14px, 0 0;
+}
+
+/* Subtle wood panel texture for the Yellow Wooden Door */
+.yellow-door-wood {
+  background-color: #F4C430;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 74, 12, 0.05) 0px,
+      rgba(120, 74, 12, 0.05) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    linear-gradient(180deg, #F8D458 0%, #F4C430 48%, #E5B01B 100%);
+}
+
+/* Keyframes (compositor-only properties: transform & opacity) */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 45px), 108vh, 0) rotate(var(--spin-deg, 260deg));
+    opacity: 0;
+  }
+}
+
+@keyframes tulipSway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes doorShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-9px, 0, 0) rotate(-0.8deg);
+  }
+  36% {
+    transform: translate3d(8px, 0, 0) rotate(0.8deg);
+  }
+  54% {
+    transform: translate3d(-6px, 0, 0) rotate(-0.5deg);
+  }
+  72% {
+    transform: translate3d(5px, 0, 0) rotate(0.4deg);
+  }
+  88% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes petalBurst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.45) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.98;
+  }
+  100% {
+    transform: translate3d(var(--burst-x, 120px), var(--burst-y, -120px), 0) scale(1.15) rotate(var(--burst-rot, 240deg));
+    opacity: 0;
+  }
+}
+
+.animate-petal-drift {
+  animation-name: petalDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.animate-tulip-sway {
+  animation: tulipSway 4.8s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.animate-door-shake {
+  animation: doorShake 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-vinyl-spin {
+  animation: vinylSpin 7.5s linear infinite;
+  will-change: transform;
+}
+
+.animate-petal-burst {
+  animation: petalBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Soft edge fade so watercolor corner tulips blend seamlessly onto cream stationery */
+.corner-botanical-mask {
+  -webkit-mask-image: radial-gradient(circle at 52% 48%, rgba(0, 0, 0, 1) 34%, rgba(0, 0, 0, 0) 74%);
+  mask-image: radial-gradient(circle at 52% 48%, rgba(0, 0, 0, 1) 34%, rgba(0, 0, 0, 0) 74%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-petal-drift,
+  .animate-tulip-sway,
+  .animate-vinyl-spin,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Yan & May — 8-Months Milestone",
+  "description": "A romantic Yellow Tulip anniversary keepsake celebrating Yan & May's 8-month milestone on 29.11.2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
